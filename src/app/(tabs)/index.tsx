@@ -1,12 +1,130 @@
+import { useRouter } from 'expo-router';
+import { BellIcon, FireIcon, QrCodeIcon } from 'phosphor-react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+
 import { Text } from '@/components/shared/app-text';
-import { BrandHeader, Screen } from '@/components/shared/screen';
+import { Card } from '@/components/shared/card';
+import { OccupancyBadge } from '@/components/shared/occupancy-badge';
+import { PrimaryButton } from '@/components/shared/primary-button';
+import { BrandHeader, Screen, SectionLabel } from '@/components/shared/screen';
+import { Radius } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+import { daysUntil, formatDate, MOCK_MEMBER } from '@/lib/mock-member';
+import { useGymStore } from '@/stores/gym-store';
+import { useSettingsStore } from '@/stores/settings-store';
+
+const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const VISITED_DAYS = [0, 2, 4]; // TODO: derive from real visit history
+
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+}
 
 export default function HomeScreen() {
+  const router = useRouter();
+  const theme = useTheme();
+  const occupancy = useGymStore((s) => s.occupancy);
+  const goal = useSettingsStore((s) => s.weeklyGoal);
+  const member = MOCK_MEMBER;
+  const visits = VISITED_DAYS.length;
+  const days = daysUntil(member.expiresAt);
+
   return (
     <Screen>
-      <BrandHeader />
-      <Text variant="title" style={{ marginTop: 20 }}>Home</Text>
-      <Text variant="small" style={{ marginTop: 4 }}>Coming soon</Text>
+      <BrandHeader
+        right={
+          <Pressable
+            accessibilityLabel="Notifications"
+            style={[styles.iconBtn, { backgroundColor: theme.card }]}
+          >
+            <BellIcon size={20} color={theme.text} />
+          </Pressable>
+        }
+      />
+      <Text variant="greeting" style={{ marginTop: 18, marginBottom: 4 }}>
+        {greeting()}, {member.firstName}
+      </Text>
+      <Text variant="small" style={{ marginBottom: 20, fontSize: 13 }}>
+        Your membership at A New U
+      </Text>
+
+      <Card>
+        <View style={styles.row}>
+          <Text variant="label">MEMBERSHIP</Text>
+          <Text variant="label" color="success">● ACTIVE</Text>
+        </View>
+        <Text variant="stat" style={{ marginTop: 10, marginBottom: 4 }}>
+          {days} days left
+        </Text>
+        <Text variant="small">Expires {formatDate(member.expiresAt)}</Text>
+      </Card>
+
+      <PrimaryButton
+        label="CHECK IN"
+        icon={<QrCodeIcon size={20} color={theme.onPrimary} weight="bold" />}
+        onPress={() => router.push('/check-in')}
+      />
+
+      <SectionLabel>YOUR WEEK</SectionLabel>
+      <View style={styles.rowBaseline}>
+        <Text style={{ fontSize: 22, fontWeight: '800' }}>
+          {visits} of {goal} visits
+        </Text>
+        <View style={styles.streak}>
+          <FireIcon size={14} color={theme.warning} weight="fill" />
+          <Text variant="small" style={{ fontWeight: '700' }}>2 week streak</Text>
+        </View>
+      </View>
+      <View style={[styles.track, { backgroundColor: theme.border }]}>
+        <View
+          style={[
+            styles.fill,
+            { backgroundColor: theme.primary, width: `${Math.min(100, (visits / goal) * 100)}%` },
+          ]}
+        />
+      </View>
+      <View style={styles.weekRow}>
+        {WEEK.map((d, i) => (
+          <View key={i} style={styles.dayCol}>
+            <Text variant="small" style={{ fontSize: 11 }}>{d}</Text>
+            <View
+              style={[
+                styles.dot,
+                { backgroundColor: VISITED_DAYS.includes(i) ? theme.primary : theme.border },
+              ]}
+            />
+          </View>
+        ))}
+      </View>
+
+      <SectionLabel>CURRENT GYM CROWD</SectionLabel>
+      <Card style={styles.crowd}>
+        <Text style={{ fontSize: 31, fontWeight: '800' }}>{occupancy}</Text>
+        <View style={{ flex: 1 }}>
+          <Text variant="small">people at the gym</Text>
+          <OccupancyBadge count={occupancy} />
+        </View>
+      </Card>
+
+      <SectionLabel>YOUR ACTIVITY</SectionLabel>
+      <Card style={styles.crowd}>
+        <Text style={{ fontSize: 16, fontWeight: '800' }}>12</Text>
+        <Text variant="small">visits this month</Text>
+      </Card>
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  rowBaseline: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
+  iconBtn: { width: 38, height: 38, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  streak: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  track: { height: 7, borderRadius: 9, marginTop: 12, marginBottom: 11, overflow: 'hidden' },
+  fill: { height: '100%', borderRadius: 9 },
+  weekRow: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 10 },
+  dayCol: { alignItems: 'center', gap: 6 },
+  dot: { width: 8, height: 8, borderRadius: Radius.pill },
+  crowd: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+});
