@@ -1,0 +1,66 @@
+import { Tabs } from 'expo-router';
+import {
+  ClockCounterClockwiseIcon,
+  CreditCardIcon,
+  HouseIcon,
+  UserIcon,
+} from 'phosphor-react-native';
+
+import { FontSizes, TabBarHeight } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+
+export default function TabsLayout() {
+  const theme = useTheme();
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: theme.primary,
+        tabBarInactiveTintColor: theme.textSecondary,
+        tabBarLabelStyle: { fontSize: FontSizes.size10, fontWeight: '700' },
+        tabBarStyle: {
+          backgroundColor: theme.card,
+          borderTopColor: theme.border,
+          height: TabBarHeight + 14,
+        },
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Home',
+          tabBarIcon: ({ color, focused }) => (
+            <HouseIcon size={22} color={color} weight={focused ? 'fill' : 'regular'} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="activity"
+        options={{
+          title: 'Activity',
+          tabBarIcon: ({ color, focused }) => (
+            <ClockCounterClockwiseIcon size={22} color={color} weight={focused ? 'fill' : 'regular'} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="plan"
+        options={{
+          title: 'Plan',
+          tabBarIcon: ({ color, focused }) => (
+            <CreditCardIcon size={22} color={color} weight={focused ? 'fill' : 'regular'} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profile',
+          tabBarIcon: ({ color, focused }) => (
+            <UserIcon size={22} color={color} weight={focused ? 'fill' : 'regular'} />
+          ),
+        }}
+      />
+    </Tabs>
+  );
+}

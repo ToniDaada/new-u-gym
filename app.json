@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "A New U",
+    "slug": "a-new-u-gym",
+    "version": "0.1.0",
+    "newArchEnabled": true,
+    "orientation": "portrait",
+    "scheme": "anewu",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.anewu.gym",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Allow A New U to use your camera to scan the check-in QR code."
+      }
+    },
+    "android": {
+      "package": "com.anewu.gym",
+      "permissions": ["CAMERA"],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": { "output": "static" },
+    "plugins": ["expo-router", "expo-font", "expo-secure-store"],
+    "experiments": { "typedRoutes": true }
+  }
+}
