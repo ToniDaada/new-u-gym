@@ -1,6 +1,6 @@
 # A New U Gym & Spa — member app
 
-Expo SDK 54 · expo-router · TypeScript (strict) · zustand · TanStack Query · Phosphor icons.
+Expo SDK 58 · expo-router · TypeScript (strict) · zustand · TanStack Query · Phosphor icons.
 Conventions mirror `qart-mobile-app-rn`:
 
 - `@/` aliases `src/`. Layout: `api/ app/ components/ constants/ context/ hooks/ lib/ stores/ types/ utils/`.

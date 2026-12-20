@@ -3,7 +3,6 @@
     "name": "A New U",
     "slug": "a-new-u-gym",
     "version": "0.1.0",
-    "newArchEnabled": true,
     "orientation": "portrait",
     "scheme": "anewu",
     "userInterfaceStyle": "automatic",

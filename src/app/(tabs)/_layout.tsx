@@ -29,8 +29,8 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color, focused }) => (
-            <HouseIcon size={22} color={color} weight={focused ? 'fill' : 'regular'} />
+          tabBarIcon: ({ focused }) => (
+            <HouseIcon size={22} color={focused ? theme.primary : theme.textSecondary} weight={focused ? 'fill' : 'regular'} />
           ),
         }}
       />
@@ -38,8 +38,8 @@ export default function TabsLayout() {
         name="activity"
         options={{
           title: 'Activity',
-          tabBarIcon: ({ color, focused }) => (
-            <ClockCounterClockwiseIcon size={22} color={color} weight={focused ? 'fill' : 'regular'} />
+          tabBarIcon: ({ focused }) => (
+            <ClockCounterClockwiseIcon size={22} color={focused ? theme.primary : theme.textSecondary} weight={focused ? 'fill' : 'regular'} />
           ),
         }}
       />
@@ -47,8 +47,8 @@ export default function TabsLayout() {
         name="plan"
         options={{
           title: 'Plan',
-          tabBarIcon: ({ color, focused }) => (
-            <CreditCardIcon size={22} color={color} weight={focused ? 'fill' : 'regular'} />
+          tabBarIcon: ({ focused }) => (
+            <CreditCardIcon size={22} color={focused ? theme.primary : theme.textSecondary} weight={focused ? 'fill' : 'regular'} />
           ),
         }}
       />
@@ -56,8 +56,8 @@ export default function TabsLayout() {
         name="profile"
         options={{
           title: 'Profile',
-          tabBarIcon: ({ color, focused }) => (
-            <UserIcon size={22} color={color} weight={focused ? 'fill' : 'regular'} />
+          tabBarIcon: ({ focused }) => (
+            <UserIcon size={22} color={focused ? theme.primary : theme.textSecondary} weight={focused ? 'fill' : 'regular'} />
           ),
         }}
       />
