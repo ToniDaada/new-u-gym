@@ -14,9 +14,10 @@ Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_URL`.
 
 | Branch | Feature |
 | --- | --- |
-| `main` | Scaffold: theme, shared components, tab shell |
-| `feat/home-dashboard` | Home: membership card, week progress, crowd, activity |
-| `feat/check-in` | Check-in form, success screen, occupancy counter |
-| `feat/activity-calendar` | Activity tab: weekly goal, streak, monthly calendar |
-| `feat/membership-plan` | Plan tab: status, days remaining, renewal info |
-| `feat/profile-settings` | Profile: goal, theme, mood picker, notifications |
+| `main` | Integrated app |
+| `feat/qart-design-system` | Nugros font, type scale, spacing, Phosphor fill icons, floating tab bar |
+| `feat/membership-redesign` | Member pass with QR, time remaining, renewal plans, bank transfer, payment history |
+| `feat/activity-heatmap` | GitHub-style contribution grid (3/6/12 months) and month-by-month breakdown |
+| `feat/check-in-sheet` | Check-in bottom sheet: phone scanner or phone sign-in, QR scan screen |
+| `feat/notifications` | Notifications page, unread badge, filters |
+| `feat/home-dashboard`, `feat/check-in`, `feat/activity-calendar`, `feat/membership-plan`, `feat/profile-settings` | First-pass screens (merged) |
