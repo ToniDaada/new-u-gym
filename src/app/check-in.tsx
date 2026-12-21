@@ -32,13 +32,9 @@ export default function CheckInScreen() {
       <BrandHeader />
       <Text variant="title" style={{ marginTop: 20, marginBottom: 5 }}>Gym check-in</Text>
       <Text variant="small" style={{ fontSize: 13, marginBottom: 24 }}>
-        Scan the table QR to check in
+        Sign in with your member phone number
       </Text>
-      <Card>
-        <Text>A New U Gym &amp; Spa</Text>
-      </Card>
-
-      <Text variant="label" style={{ marginTop: 36, marginBottom: 8 }}>
+      <Text variant="label" style={{ marginTop: 12, marginBottom: 8 }}>
         MEMBER PHONE NUMBER
       </Text>
       <TextInput

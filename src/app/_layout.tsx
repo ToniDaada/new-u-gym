@@ -45,6 +45,7 @@ export default function RootLayout() {
             >
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="check-in" options={{ presentation: 'modal' }} />
+              <Stack.Screen name="check-in-scan" options={{ presentation: 'fullScreenModal' }} />
               <Stack.Screen name="check-in-success" options={{ gestureEnabled: false }} />
             </Stack>
           </BottomSheetModalProvider>
