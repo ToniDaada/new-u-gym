@@ -16,8 +16,9 @@ import { Card } from '@/components/shared/card';
 import { PrimaryButton } from '@/components/shared/primary-button';
 import { BrandHeader, Screen, SectionLabel } from '@/components/shared/screen';
 import { Fonts, FontSizes, Palette, Radius, Spacing } from '@/constants/theme';
+import { useMember } from '@/hooks/use-member';
 import { useTheme } from '@/hooks/use-theme';
-import { daysUntil, formatDate, MOCK_MEMBER } from '@/lib/mock-member';
+import { daysUntil, formatDate } from '@/lib/mock-member';
 import {
   BANK_DETAILS,
   formatNaira,
@@ -41,7 +42,7 @@ function DetailRow({ label, value, last }: { label: string; value: string; last?
 
 export default function PlanScreen() {
   const theme = useTheme();
-  const member = MOCK_MEMBER;
+  const member = useMember();
   const [selected, setSelected] = useState<RenewalPlan['id']>('monthly');
   const [copied, setCopied] = useState(false);
 
