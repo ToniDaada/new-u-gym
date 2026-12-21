@@ -9,6 +9,7 @@ import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AnimatedSplash } from '@/components/animated-splash';
 import { Colors } from '@/constants/theme';
 import { useScheme } from '@/hooks/use-theme';
 import { useAuthStore } from '@/stores/auth-store';
@@ -34,10 +35,6 @@ export default function RootLayout() {
     'Nugros-Black': require('../../assets/fonts/Nugros-Black.ttf'),
   });
 
-  useEffect(() => {
-    if ((loaded || error) && hydrated) SplashScreen.hideAsync();
-  }, [loaded, error, hydrated]);
-
   // Re-lock after the app has been in the background for a while.
   useEffect(() => {
     const sub = AppState.addEventListener('change', (state) => {
@@ -50,7 +47,7 @@ export default function RootLayout() {
     return () => sub.remove();
   }, [lock]);
 
-  if ((!loaded && !error) || !hydrated) return null;
+  const appReady = (loaded || !!error) && hydrated;
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -58,6 +55,7 @@ export default function RootLayout() {
         <SafeAreaProvider>
           <BottomSheetModalProvider>
             <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+            {appReady ? (
             <Stack
               screenOptions={{
                 headerShown: false,
@@ -78,6 +76,8 @@ export default function RootLayout() {
                 <Stack.Screen name="(auth)" />
               </Stack.Protected>
             </Stack>
+            ) : null}
+            <AnimatedSplash ready={appReady} />
           </BottomSheetModalProvider>
         </SafeAreaProvider>
       </GestureHandlerRootView>
