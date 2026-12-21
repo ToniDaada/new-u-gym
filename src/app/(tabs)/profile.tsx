@@ -15,6 +15,7 @@ import { Text } from '@/components/shared/app-text';
 import { Card } from '@/components/shared/card';
 import { BrandHeader, Screen } from '@/components/shared/screen';
 import { Radius } from '@/constants/theme';
+import { authenticate, useBiometrics } from '@/lib/biometrics';
 import { useMember } from '@/hooks/use-member';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuthStore } from '@/stores/auth-store';
@@ -71,6 +72,14 @@ export default function ProfileScreen() {
   const [mood, setMood] = useState<number | null>(null);
   const member = useMember();
   const signOut = useAuthStore((s) => s.signOut);
+  const bio = useBiometrics();
+  const biometricEnabled = useAuthStore((s) => s.biometricEnabled);
+  const setBiometricEnabled = useAuthStore((s) => s.setBiometricEnabled);
+
+  async function toggleBiometric(on: boolean) {
+    if (!on) return setBiometricEnabled(false);
+    if (await authenticate(`Enable ${bio.label}`)) setBiometricEnabled(true);
+  }
 
   function confirmSignOut() {
     Alert.alert('Log out', 'You will need to log in again to check in.', [
@@ -135,6 +144,12 @@ export default function ProfileScreen() {
           trackColor={{ true: theme.primary }}
         />
       </View>
+      {bio.available ? (
+        <View style={[styles.setting, styles.between, { borderBottomColor: theme.border }]}>
+          <Text>Unlock with {bio.label}</Text>
+          <Switch value={biometricEnabled} onValueChange={toggleBiometric} trackColor={{ true: theme.primary }} />
+        </View>
+      ) : null}
       <View style={[styles.setting, styles.between, { borderBottomColor: theme.border }]}>
         <Text>Help &amp; support</Text>
         <CaretRightIcon size={16} color={theme.textSecondary} weight="bold" />

@@ -4,7 +4,8 @@ import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
@@ -14,11 +15,16 @@ import { useAuthStore } from '@/stores/auth-store';
 
 SplashScreen.preventAutoHideAsync();
 
+const RELOCK_AFTER_MS = 30_000;
+
 export default function RootLayout() {
   const [queryClient] = useState(() => new QueryClient());
   const scheme = useScheme();
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hasHydrated);
+  const locked = useAuthStore((s) => s.locked);
+  const lock = useAuthStore((s) => s.lock);
+  const backgroundedAt = useRef<number | null>(null);
   const [loaded, error] = useFonts({
     'Nugros-Regular': require('../../assets/fonts/Nugros-Regular.ttf'),
     'Nugros-Medium': require('../../assets/fonts/Nugros-Medium.ttf'),
@@ -31,6 +37,18 @@ export default function RootLayout() {
   useEffect(() => {
     if ((loaded || error) && hydrated) SplashScreen.hideAsync();
   }, [loaded, error, hydrated]);
+
+  // Re-lock after the app has been in the background for a while.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'background') backgroundedAt.current = Date.now();
+      if (state === 'active' && backgroundedAt.current) {
+        if (Date.now() - backgroundedAt.current > RELOCK_AFTER_MS) lock();
+        backgroundedAt.current = null;
+      }
+    });
+    return () => sub.remove();
+  }, [lock]);
 
   if ((!loaded && !error) || !hydrated) return null;
 
@@ -46,12 +64,15 @@ export default function RootLayout() {
                 contentStyle: { backgroundColor: Colors[scheme].background },
               }}
             >
-              <Stack.Protected guard={!!user}>
+              <Stack.Protected guard={!!user && !locked}>
                 <Stack.Screen name="(tabs)" />
                 <Stack.Screen name="check-in" options={{ presentation: 'modal' }} />
                 <Stack.Screen name="check-in-scan" options={{ presentation: 'fullScreenModal' }} />
                 <Stack.Screen name="check-in-success" options={{ gestureEnabled: false }} />
                 <Stack.Screen name="notifications" />
+              </Stack.Protected>
+              <Stack.Protected guard={!!user && locked}>
+                <Stack.Screen name="lock" options={{ animation: 'fade' }} />
               </Stack.Protected>
               <Stack.Protected guard={!user}>
                 <Stack.Screen name="(auth)" />
