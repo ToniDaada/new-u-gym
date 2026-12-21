@@ -15,11 +15,27 @@
     },
     "android": {
       "package": "com.anewu.gym",
-      "permissions": ["CAMERA"],
+      "permissions": [
+        "CAMERA"
+      ],
       "predictiveBackGestureEnabled": false
     },
-    "web": { "output": "static" },
-    "plugins": ["expo-router", "expo-font", "expo-secure-store"],
-    "experiments": { "typedRoutes": true }
+    "web": {
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow A New U to use Face ID to unlock the app."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
   }
 }
