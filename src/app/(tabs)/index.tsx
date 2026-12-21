@@ -11,8 +11,9 @@ import { OccupancyBadge } from '@/components/shared/occupancy-badge';
 import { PrimaryButton } from '@/components/shared/primary-button';
 import { BrandHeader, Screen, SectionLabel } from '@/components/shared/screen';
 import { Radius } from '@/constants/theme';
+import { useMember } from '@/hooks/use-member';
 import { useTheme } from '@/hooks/use-theme';
-import { daysUntil, formatDate, MOCK_MEMBER } from '@/lib/mock-member';
+import { daysUntil, formatDate } from '@/lib/mock-member';
 import { useGymStore } from '@/stores/gym-store';
 import { useUnreadCount } from '@/stores/notifications-store';
 import { useSettingsStore } from '@/stores/settings-store';
@@ -32,7 +33,7 @@ export default function HomeScreen() {
   const theme = useTheme();
   const occupancy = useGymStore((s) => s.occupancy);
   const goal = useSettingsStore((s) => s.weeklyGoal);
-  const member = MOCK_MEMBER;
+  const member = useMember();
   const visits = VISITED_DAYS.length;
   const days = daysUntil(member.expiresAt);
 

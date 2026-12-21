@@ -1,6 +1,7 @@
 import {
   BarbellIcon,
   CaretRightIcon,
+  SignOutIcon,
   SmileyIcon,
   SmileyMehIcon,
   SmileySadIcon,
@@ -8,14 +9,15 @@ import {
   type Icon as PhosphorIcon,
 } from 'phosphor-react-native';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Switch, View } from 'react-native';
 
 import { Text } from '@/components/shared/app-text';
 import { Card } from '@/components/shared/card';
 import { BrandHeader, Screen } from '@/components/shared/screen';
 import { Radius } from '@/constants/theme';
+import { useMember } from '@/hooks/use-member';
 import { useTheme } from '@/hooks/use-theme';
-import { MOCK_MEMBER } from '@/lib/mock-member';
+import { useAuthStore } from '@/stores/auth-store';
 import { useSettingsStore, type ThemePreference } from '@/stores/settings-store';
 
 const GOALS = [3, 4, 5];
@@ -67,7 +69,15 @@ export default function ProfileScreen() {
   const { theme: pref, setTheme, weeklyGoal, setWeeklyGoal, notifications, setNotifications } =
     useSettingsStore();
   const [mood, setMood] = useState<number | null>(null);
-  const member = MOCK_MEMBER;
+  const member = useMember();
+  const signOut = useAuthStore((s) => s.signOut);
+
+  function confirmSignOut() {
+    Alert.alert('Log out', 'You will need to log in again to check in.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Log out', style: 'destructive', onPress: () => signOut() },
+    ]);
+  }
 
   return (
     <Screen>
@@ -129,6 +139,10 @@ export default function ProfileScreen() {
         <Text>Help &amp; support</Text>
         <CaretRightIcon size={16} color={theme.textSecondary} weight="bold" />
       </View>
+      <Pressable onPress={confirmSignOut} style={[styles.setting, styles.between, { borderBottomColor: theme.border }]}>
+        <Text style={{ color: theme.error }}>Log out</Text>
+        <SignOutIcon size={18} color={theme.error} weight="bold" />
+      </Pressable>
     </Screen>
   );
 }
