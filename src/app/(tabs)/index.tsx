@@ -1,4 +1,5 @@
 import { BellSimpleIcon, FireIcon, QrCodeIcon } from 'phosphor-react-native';
+import { useRouter } from 'expo-router';
 import { useRef } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
@@ -13,6 +14,7 @@ import { Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { daysUntil, formatDate, MOCK_MEMBER } from '@/lib/mock-member';
 import { useGymStore } from '@/stores/gym-store';
+import { useUnreadCount } from '@/stores/notifications-store';
 import { useSettingsStore } from '@/stores/settings-store';
 
 const WEEK = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -24,6 +26,8 @@ function greeting() {
 }
 
 export default function HomeScreen() {
+  const router = useRouter();
+  const unread = useUnreadCount();
   const sheetRef = useRef<AppBottomSheetRef>(null);
   const theme = useTheme();
   const occupancy = useGymStore((s) => s.occupancy);
@@ -38,9 +42,15 @@ export default function HomeScreen() {
         right={
           <Pressable
             accessibilityLabel="Notifications"
+            onPress={() => router.push('/notifications')}
             style={[styles.iconBtn, { backgroundColor: theme.card }]}
           >
             <BellSimpleIcon size={20} color={theme.text} weight="fill" />
+            {unread > 0 ? (
+              <View style={[styles.badge, { backgroundColor: theme.error, borderColor: theme.card }]}>
+                <Text style={styles.badgeText}>{unread}</Text>
+              </View>
+            ) : null}
           </Pressable>
         }
       />
@@ -123,6 +133,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   rowBaseline: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
   iconBtn: { width: 38, height: 38, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  badge: { position: 'absolute', top: -4, right: -4, minWidth: 18, height: 18, borderRadius: 9, borderWidth: 2, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 3 },
+  badgeText: { color: '#FFFFFF', fontSize: 10, fontWeight: '800' },
   streak: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   track: { height: 7, borderRadius: 9, marginTop: 12, marginBottom: 11, overflow: 'hidden' },
   fill: { height: '100%', borderRadius: 9 },
