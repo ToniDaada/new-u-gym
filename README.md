@@ -12,11 +12,5 @@ Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_URL`.
 
 ## Branches
 
-| Branch | Feature |
-| --- | --- |
-| `main` | Scaffold: theme, shared components, tab shell |
-| `feat/home-dashboard` | Home: membership card, week progress, crowd, activity |
-| `feat/check-in` | Check-in form, success screen, occupancy counter |
-| `feat/activity-calendar` | Activity tab: weekly goal, streak, monthly calendar |
-| `feat/membership-plan` | Plan tab: status, days remaining, renewal info |
-| `feat/profile-settings` | Profile: goal, theme, mood picker, notifications |
+- `main`: basic scaffold only (theme, shared components, placeholder tab shell).
+- `development`: integration branch with all built features. Feature branches (`feat/*`) are cut from and merged into `development`.
