@@ -1,28 +1,95 @@
-import { Text as RNText, type TextProps } from 'react-native';
+import { forwardRef, useMemo, type ComponentRef } from 'react';
+import {
+  StyleSheet,
+  Text as NativeText,
+  TextInput as NativeTextInput,
+  useWindowDimensions,
+  type StyleProp,
+  type TextInputProps,
+  type TextProps,
+  type TextStyle,
+} from 'react-native';
 
-import { FontSizes, type ThemeColor } from '@/constants/theme';
+import {
+  Fonts,
+  FontSizes,
+  getResponsiveFontSize,
+  type ThemeColor,
+} from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+type TextInstance = ComponentRef<typeof NativeText>;
+type TextInputInstance = ComponentRef<typeof NativeTextInput>;
+
+const WEIGHT_TO_FONT: Record<string, string> = {
+  '100': Fonts.regular,
+  '200': Fonts.regular,
+  '300': Fonts.regular,
+  '400': Fonts.regular,
+  normal: Fonts.regular,
+  '500': Fonts.medium,
+  '600': Fonts.semibold,
+  '700': Fonts.bold,
+  bold: Fonts.bold,
+  '800': Fonts.extrabold,
+  '900': Fonts.black,
+};
+
+/**
+ * Custom fonts need one family per weight. Map `fontWeight` to the Nugros
+ * family and scale numeric sizes for narrow screens (same as Qart's app-text).
+ */
+export function resolveTextStyle(
+  style: StyleProp<TextStyle>,
+  width: number,
+): StyleProp<TextStyle> {
+  const flat = StyleSheet.flatten(style) ?? {};
+  const { fontWeight, ...rest } = flat;
+  const next: { -readonly [K in keyof TextStyle]: TextStyle[K] } = { ...rest };
+  if (!next.fontFamily) {
+    next.fontFamily = WEIGHT_TO_FONT[String(fontWeight ?? '400')] ?? Fonts.regular;
+  }
+  if (typeof next.fontSize === 'number') {
+    next.fontSize = getResponsiveFontSize(next.fontSize, width);
+  }
+  return next;
+}
+
 const VARIANTS = {
-  title: { fontSize: FontSizes.size26, fontWeight: '800', letterSpacing: -0.6 },
-  greeting: { fontSize: FontSizes.size24, fontWeight: '800', letterSpacing: -0.7 },
-  stat: { fontSize: FontSizes.size24, fontWeight: '800', letterSpacing: -0.5 },
-  body: { fontSize: FontSizes.size14, fontWeight: '400' },
-  strong: { fontSize: FontSizes.size14, fontWeight: '700' },
-  small: { fontSize: FontSizes.size12, fontWeight: '400' },
-  label: { fontSize: FontSizes.size10, fontWeight: '800', letterSpacing: 1.1 },
+  title: { fontSize: FontSizes.size27, fontFamily: Fonts.extrabold, letterSpacing: -0.6 },
+  greeting: { fontSize: FontSizes.size24, fontFamily: Fonts.extrabold, letterSpacing: -0.7 },
+  heading: { fontSize: FontSizes.size18, fontFamily: Fonts.bold, letterSpacing: -0.3 },
+  stat: { fontSize: FontSizes.size24, fontFamily: Fonts.extrabold, letterSpacing: -0.5 },
+  body: { fontSize: FontSizes.size14, fontFamily: Fonts.regular },
+  strong: { fontSize: FontSizes.size14, fontFamily: Fonts.semibold },
+  small: { fontSize: FontSizes.size12, fontFamily: Fonts.regular },
+  label: { fontSize: FontSizes.size10, fontFamily: Fonts.extrabold, letterSpacing: 1.1 },
 } as const;
 
 type Props = TextProps & { variant?: keyof typeof VARIANTS; color?: ThemeColor };
 
-export function Text({ variant = 'body', color, style, ...rest }: Props) {
-  const theme = useTheme();
-  const fallback: ThemeColor =
-    variant === 'small' || variant === 'label' ? 'textSecondary' : 'text';
-  return (
-    <RNText
-      style={[VARIANTS[variant], { color: theme[color ?? fallback] }, style]}
-      {...rest}
-    />
+export const Text = forwardRef<TextInstance, Props>(
+  ({ variant = 'body', color, style, ...rest }, ref) => {
+    const theme = useTheme();
+    const { width } = useWindowDimensions();
+    const fallback: ThemeColor =
+      variant === 'small' || variant === 'label' ? 'textSecondary' : 'text';
+    const resolved = useMemo(
+      () =>
+        resolveTextStyle([VARIANTS[variant], { color: theme[color ?? fallback] }, style], width),
+      [variant, theme, color, fallback, style, width],
+    );
+    return <NativeText {...rest} style={resolved} allowFontScaling={false} ref={ref} />;
+  },
+);
+Text.displayName = 'AppText';
+
+export const TextInput = forwardRef<TextInputInstance, TextInputProps>((props, ref) => {
+  const { width } = useWindowDimensions();
+  const style = useMemo(
+    () => resolveTextStyle(props.style, width),
+    [props.style, width],
   );
-}
+  return <NativeTextInput {...props} style={style} allowFontScaling={false} ref={ref} />;
+});
+TextInput.displayName = 'AppTextInput';

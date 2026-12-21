@@ -1,4 +1,12 @@
-import { CaretRightIcon } from 'phosphor-react-native';
+import {
+  BarbellIcon,
+  CaretRightIcon,
+  SmileyIcon,
+  SmileyMehIcon,
+  SmileySadIcon,
+  SmileyWinkIcon,
+  type Icon as PhosphorIcon,
+} from 'phosphor-react-native';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Switch, View } from 'react-native';
 
@@ -16,12 +24,12 @@ const THEMES: { value: ThemePreference; label: string }[] = [
   { value: 'light', label: 'Light' },
   { value: 'dark', label: 'Dark' },
 ];
-const MOODS = [
-  { emoji: '😄', label: 'Feeling great' },
-  { emoji: '🙂', label: 'Feeling good' },
-  { emoji: '😐', label: 'Just okay' },
-  { emoji: '😓', label: 'A bit tired' },
-  { emoji: '💪', label: 'Ready to train' },
+const MOODS: { Icon: PhosphorIcon; label: string }[] = [
+  { Icon: SmileyWinkIcon, label: 'Feeling great' },
+  { Icon: SmileyIcon, label: 'Feeling good' },
+  { Icon: SmileyMehIcon, label: 'Just okay' },
+  { Icon: SmileySadIcon, label: 'A bit tired' },
+  { Icon: BarbellIcon, label: 'Ready to train' },
 ];
 
 function Segmented<T extends string | number>({
@@ -91,7 +99,7 @@ export default function ProfileScreen() {
         <View style={styles.moods}>
           {MOODS.map((m, i) => (
             <Pressable
-              key={m.emoji}
+              key={m.label}
               accessibilityLabel={m.label}
               onPress={() => setMood(i)}
               style={[
@@ -100,7 +108,7 @@ export default function ProfileScreen() {
                 mood === i && { borderWidth: 2, borderColor: theme.primary },
               ]}
             >
-              <Text style={{ fontSize: 22 }}>{m.emoji}</Text>
+              <m.Icon size={24} color={mood === i ? theme.primary : theme.textSecondary} weight="fill" />
             </Pressable>
           ))}
         </View>
@@ -119,7 +127,7 @@ export default function ProfileScreen() {
       </View>
       <View style={[styles.setting, styles.between, { borderBottomColor: theme.border }]}>
         <Text>Help &amp; support</Text>
-        <CaretRightIcon size={16} color={theme.textSecondary} />
+        <CaretRightIcon size={16} color={theme.textSecondary} weight="bold" />
       </View>
     </Screen>
   );

@@ -3,7 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Text } from '@/components/shared/app-text';
-import { MaxContentWidth, Spacing, TabBarHeight } from '@/constants/theme';
+import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type Props = { children: ReactNode; hasTabBar?: boolean };
@@ -19,7 +19,7 @@ export function Screen({ children, hasTabBar = true }: Props) {
         styles.content,
         {
           paddingTop: insets.top + Spacing.three,
-          paddingBottom: (hasTabBar ? TabBarHeight : insets.bottom) + Spacing.four,
+          paddingBottom: hasTabBar ? BottomTabInset + insets.bottom : insets.bottom + Spacing.four,
         },
       ]}
       showsVerticalScrollIndicator={false}

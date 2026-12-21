@@ -1,8 +1,9 @@
 import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
-import { Radius } from '@/constants/theme';
+import { Text } from '@/components/shared/app-text';
+import { FontSizes, Fonts, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type Props = {
@@ -10,10 +11,12 @@ type Props = {
   onPress: () => void;
   icon?: ReactNode;
   disabled?: boolean;
+  variant?: 'solid' | 'soft';
 };
 
-export function PrimaryButton({ label, onPress, icon, disabled }: Props) {
+export function PrimaryButton({ label, onPress, icon, disabled, variant = 'solid' }: Props) {
   const theme = useTheme();
+  const soft = variant === 'soft';
   return (
     <Pressable
       accessibilityRole="button"
@@ -24,12 +27,21 @@ export function PrimaryButton({ label, onPress, icon, disabled }: Props) {
       }}
       style={({ pressed }) => [
         styles.button,
-        { backgroundColor: theme.primary, opacity: disabled ? 0.5 : 1 },
+        { backgroundColor: soft ? theme.primarySoft : theme.primary, opacity: disabled ? 0.5 : 1 },
         pressed && { transform: [{ scale: 0.99 }] },
       ]}
     >
       {icon}
-      <Text style={[styles.label, { color: theme.onPrimary }]}>{label}</Text>
+      <Text
+        style={{
+          fontFamily: Fonts.extrabold,
+          fontSize: FontSizes.size14,
+          letterSpacing: 0.4,
+          color: soft ? theme.primary : theme.onPrimary,
+        }}
+      >
+        {label}
+      </Text>
     </Pressable>
   );
 }
@@ -39,12 +51,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
-    paddingVertical: 17,
-    paddingHorizontal: 16,
+    gap: Spacing.two + 2,
+    paddingVertical: Spacing.three + 1,
+    paddingHorizontal: Spacing.three,
     borderRadius: Radius.md,
-    marginTop: 4,
-    marginBottom: 21,
+    borderCurve: 'continuous',
+    marginTop: Spacing.one,
+    marginBottom: Spacing.four - 3,
   },
-  label: { fontWeight: '800', letterSpacing: 0.4, fontSize: 14 },
 });
