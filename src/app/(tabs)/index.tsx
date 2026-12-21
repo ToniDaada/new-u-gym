@@ -1,5 +1,5 @@
 import { useRouter } from 'expo-router';
-import { BellIcon, FireIcon, QrCodeIcon } from 'phosphor-react-native';
+import { BellSimpleIcon, FireIcon, QrCodeIcon } from 'phosphor-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { Text } from '@/components/shared/app-text';
@@ -38,7 +38,7 @@ export default function HomeScreen() {
             accessibilityLabel="Notifications"
             style={[styles.iconBtn, { backgroundColor: theme.card }]}
           >
-            <BellIcon size={20} color={theme.text} />
+            <BellSimpleIcon size={20} color={theme.text} weight="fill" />
           </Pressable>
         }
       />
@@ -62,7 +62,7 @@ export default function HomeScreen() {
 
       <PrimaryButton
         label="CHECK IN"
-        icon={<QrCodeIcon size={20} color={theme.onPrimary} weight="bold" />}
+        icon={<QrCodeIcon size={20} color={theme.onPrimary} weight="fill" />}
         onPress={() => router.push('/check-in')}
       />
 

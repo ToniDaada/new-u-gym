@@ -6,10 +6,23 @@ import { useTheme } from '@/hooks/use-theme';
 export function Card({ style, ...rest }: ViewProps) {
   const theme = useTheme();
   return (
-    <View style={[styles.card, { backgroundColor: theme.card }, style]} {...rest} />
+    <View
+      style={[
+        styles.card,
+        { backgroundColor: theme.card, borderColor: theme.border },
+        style,
+      ]}
+      {...rest}
+    />
   );
 }
 
 const styles = StyleSheet.create({
-  card: { borderRadius: Radius.lg, padding: 18, marginVertical: Spacing.three - 2 },
+  card: {
+    borderRadius: Radius.lg,
+    borderCurve: 'continuous',
+    borderWidth: StyleSheet.hairlineWidth,
+    padding: Spacing.three + 2,
+    marginVertical: Spacing.two + 2,
+  },
 });
