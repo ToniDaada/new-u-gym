@@ -1,8 +1,10 @@
-import { useRouter } from 'expo-router';
 import { BellSimpleIcon, FireIcon, QrCodeIcon } from 'phosphor-react-native';
+import { useRef } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
+import { CheckInSheet } from '@/components/check-in/check-in-sheet';
 import { Text } from '@/components/shared/app-text';
+import type { AppBottomSheetRef } from '@/components/shared/app-bottom-sheet';
 import { Card } from '@/components/shared/card';
 import { OccupancyBadge } from '@/components/shared/occupancy-badge';
 import { PrimaryButton } from '@/components/shared/primary-button';
@@ -22,7 +24,7 @@ function greeting() {
 }
 
 export default function HomeScreen() {
-  const router = useRouter();
+  const sheetRef = useRef<AppBottomSheetRef>(null);
   const theme = useTheme();
   const occupancy = useGymStore((s) => s.occupancy);
   const goal = useSettingsStore((s) => s.weeklyGoal);
@@ -63,7 +65,7 @@ export default function HomeScreen() {
       <PrimaryButton
         label="CHECK IN"
         icon={<QrCodeIcon size={20} color={theme.onPrimary} weight="fill" />}
-        onPress={() => router.push('/check-in')}
+        onPress={() => sheetRef.current?.present()}
       />
 
       <SectionLabel>YOUR WEEK</SectionLabel>
@@ -112,6 +114,7 @@ export default function HomeScreen() {
         <Text style={{ fontSize: 16, fontWeight: '800' }}>12</Text>
         <Text variant="small">visits this month</Text>
       </Card>
+      <CheckInSheet ref={sheetRef} />
     </Screen>
   );
 }
