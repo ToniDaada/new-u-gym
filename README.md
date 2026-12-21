@@ -12,6 +12,8 @@ Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_URL`.
 
 ## Branches
 
+`main` is the basic scaffold; `development` integrates every feature below.
+
 | Branch | Feature |
 | --- | --- |
 | `main` | Integrated app |
@@ -20,4 +22,7 @@ Copy `.env.example` to `.env.local` and set `EXPO_PUBLIC_API_URL`.
 | `feat/activity-heatmap` | GitHub-style contribution grid (3/6/12 months) and month-by-month breakdown |
 | `feat/check-in-sheet` | Check-in bottom sheet: phone scanner or phone sign-in, QR scan screen |
 | `feat/notifications` | Notifications page, unread badge, filters |
+| `feat/auth-screens` | Login, sign up, session store, route guards, log out |
+| `feat/face-id` | Face ID / biometric unlock: lock screen, enable prompt, profile toggle |
+| `feat/splash-screen` | Native splash, app icons, animated brand overlay |
 | `feat/home-dashboard`, `feat/check-in`, `feat/activity-calendar`, `feat/membership-plan`, `feat/profile-settings` | First-pass screens (merged) |
